@@ -1,23 +1,24 @@
-# Password Protect a PDF with Python using pypdf
+# Decrypt PDFs with Python using pypdf
 
 from pypdf import PdfReader, PdfWriter
 
-# Open the PDF file we want to protect
-reader = PdfReader("merged.pdf")
+# Load the encrypted PDF
+reader = PdfReader("protected.pdf")
 
-# Create a new PDF writer object
+# Check if the PDF is encrypted
+if reader.is_encrypted:
+    # Decrypt using the password
+    reader.decrypt("123")
+
+# Create a new PDF writer
 writer = PdfWriter()
 
-# Go through every page in the PDF one by one
+# Copy all pages from the decrypted PDF
 for page in reader.pages:
     writer.add_page(page)
 
-# Add a password to the new PDF
-writer.encrypt("123")
-
-# Create a brand new PDF file
-with open("protected.pdf", "wb") as output:
+# Save the decrypted PDF
+with open ("decrypted.pdf", "wb") as output:
     writer.write(output)
 
-# Optional: Show a success message
-print("PDF has been password protected successfully!")
+print("PDF decrypted successfully!")
